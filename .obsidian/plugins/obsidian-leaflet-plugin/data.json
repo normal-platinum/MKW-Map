@@ -3,7 +3,7 @@
     {
       "id": "mkw-map",
       "locked": true,
-      "lastAccessed": 1789323744244,
+      "lastAccessed": 1789342148170,
       "markers": [
         {
           "id": "ID_af9eadaf929a",
@@ -105,7 +105,7 @@
           "mutable": true,
           "command": false,
           "percent": null,
-          "description": "Parking lot southwest of rWS",
+          "description": "Corner of the western parking lot",
           "minZoom": null,
           "maxZoom": null,
           "tooltip": "hover"
@@ -122,7 +122,7 @@
           "mutable": true,
           "command": false,
           "percent": null,
-          "description": "Rest area south of rWS",
+          "description": "Highway rest area south of the river ",
           "minZoom": null,
           "maxZoom": null,
           "tooltip": "hover"
@@ -142,7 +142,7 @@
             -0.7613636363636364,
             -0.0173235166738848
           ],
-          "description": "Gas station area southeast of rWS",
+          "description": "Next to roadside gas station southeast of rWS",
           "minZoom": null,
           "maxZoom": null,
           "tooltip": "hover"
@@ -159,7 +159,7 @@
           "mutable": true,
           "command": false,
           "percent": null,
-          "description": "Rest area overlooking SGB",
+          "description": "Rest area overlooking the desert ",
           "minZoom": null,
           "maxZoom": null,
           "tooltip": "hover"
@@ -226,7 +226,10 @@
           "layer": "%5B%5BWorld_Map_(NoIcons).png%7CMap%20Only%5D%5D",
           "mutable": true,
           "command": false,
-          "percent": null,
+          "percent": [
+            0.048484848484848485,
+            0.3516673884798614
+          ],
           "description": "Corner of northeast parking lot",
           "minZoom": null,
           "maxZoom": null,
@@ -3013,7 +3016,7 @@
             -432.92578125,
             657.375
           ],
-          "link": "MKW YDT SSS Pizza.png",
+          "link": "MKW YDT SSS Pizza (South Cyan).png",
           "layer": "%5B%5BWorld_Map_(NoIcons).png%7CMap%20Only%5D%5D",
           "mutable": true,
           "command": false,
@@ -3651,7 +3654,7 @@
           "mutable": true,
           "command": false,
           "percent": null,
-          "description": "Yoshi's Drive-through parking lot",
+          "description": "Yoshi's drive-through parking lot",
           "minZoom": null,
           "maxZoom": null,
           "tooltip": "hover"
@@ -4451,7 +4454,7 @@
           "mutable": true,
           "command": false,
           "percent": null,
-          "description": "Behind gas station south of rWS",
+          "description": "Behind gas station south of the river ",
           "minZoom": null,
           "maxZoom": null,
           "tooltip": "hover"
@@ -7792,6 +7795,40 @@
             342.5
           ],
           "link": "MKW Medallion BCi3.png",
+          "layer": "%5B%5BWorld_Map_(NoIcons).png%7CMap%20Only%5D%5D",
+          "mutable": true,
+          "command": false,
+          "percent": null,
+          "description": null,
+          "minZoom": null,
+          "maxZoom": null,
+          "tooltip": "hover"
+        },
+        {
+          "id": "ID_a8a96a19b889",
+          "type": "Yoshi's",
+          "loc": [
+            -385.42578125,
+            634.5
+          ],
+          "link": "MKW YDT SSS Pizza (North Cyan).png",
+          "layer": "%5B%5BWorld_Map_(NoIcons).png%7CMap%20Only%5D%5D",
+          "mutable": true,
+          "command": false,
+          "percent": null,
+          "description": null,
+          "minZoom": null,
+          "maxZoom": null,
+          "tooltip": "hover"
+        },
+        {
+          "id": "ID_3a195b8a6af8",
+          "type": "Yoshi's",
+          "loc": [
+            316.57421875,
+            -472.5
+          ],
+          "link": "MKW YDT rTF Lava Curry.png",
           "layer": "%5B%5BWorld_Map_(NoIcons).png%7CMap%20Only%5D%5D",
           "mutable": true,
           "command": false,

@@ -22,6 +22,7 @@ If you contributed, feel free to add your name below!<br>
 Contributors:
 - example
 
+For a closer look at individual buildings, or which roads are paved and which are dirt, check out [HBroHei's](https://github.com/hbrohei/MKWorldStreetMap) [MKWorldStreetMap](https://hbrohei.github.io/MKWorldStreetMap/)!
 ## How to contribute
 1) Installation Setup
 	1) Install Obsidian and some form of git cloning (I prefer using GUI, so I have Desktop Plus)
@@ -44,9 +45,9 @@ Contributors:
 	2) When your fork reaches a finished state, submit a Pull Request to merge your changes into the main branch. Please describe exactly what you changed!
 
 ## Contributions wanted
-- Free Roam sections of GBR, rDDJ, rSHS, DBB, rAF, SSS, rWSh, rKTB
+- Free Roam sections of GBR, rDDJ, DBB, rAF, rWSh
 - P Switch Missions (have 0.76%), Peach Medallions (have 4%), and ? Panels (have 3.33%)
-- Yoshi's Drive-Throughs, Snack Bars, Food Trucks, and other Dash Food spots (have 178)
+- Yoshi's Drive-Throughs, Snack Bars, Food Trucks, and other Dash Food spots (have 180)
 - Vending Machines
 - Track/Route/Rally Checkpoints (have 0)
 - Giant Coin Piles (have 20)
