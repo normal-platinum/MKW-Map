@@ -10,7 +10,7 @@ Credit for certain images to [MrL314](https://github.com/MrL314/MKW-RoadMap) and
 Credit for certain discoveries to [AkBKukU](https://github.com/AkBKukU/mkw-map) and [Maelmc](https://github.com/MrL314/MKW-RoadMap/issues/2)<br>
 Leaflet by [Leaflet Maintainers](https://github.com/Leaflet/Leaflet)<br>
 Obsidian Leaflet by [javalent](https://github.com/javalent/obsidian-leaflet)<br>
-leaflet-groupedlayercontrol by [ismyrnow](https://github.com/ismyrnow/leaflet-groupedlayercontrol)<br>
+leaflet.control.layers.tree by [jjimenezshaw](https://github.com/jjimenezshaw/leaflet.control.layers.tree)<br>
 leaflet-smooth-wheel-zoom by [mutsuyuki](https://github.com/mutsuyuki/Leaflet.SmoothWheelZoom)<br>
 
 Special Thanks to: 

@@ -13,12 +13,16 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
      crossorigin=""></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.css"/>
-  <script src="https://unpkg.com/leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.control.layers.tree/L.Control.Layers.Tree.css"/>
+  <script src="https://unpkg.com/leaflet.control.layers.tree/L.Control.Layers.Tree.js"></script>
   <script src="https://unpkg.com/@luomus/leaflet-smooth-wheel-zoom/SmoothWheelZoom.js"></script>
   <style>
-    .leaflet-control-layers-group{padding-left:15px;margin-bottom:5px;}
-    .leaflet-control-layers-group-label{font-weight:bold;display:block;margin-left:-15px;margin-bottom:3px;}
+    .leaflet-popup-tip-container{display:none!important;}
+    .leaflet-popup-content-wrapper {pointer-events:none;}
+    .leaflet-popup-tip-container {pointer-events:none;}
+    .leaflet-layerstree-closed, .leaflet-layerstree-opened {display:none!important;}
+    .leaflet-layerstree-header {pointer-events:none!important;}
+    .leaflet-layerstree-header input {pointer-events:auto!important;}
   </style>
 </head>
 <body style="margin:0;padding:0;">
@@ -35,9 +39,9 @@
     center: [0,0],
     zoom: -1,
     minZoom: -2,
-    maxZoom: 4,
+    maxZoom: 4.5,
   });
-  var bounds = [[1110,-1217],[-1195,1243]];
+  var bounds = [[1110,-1217],[-1195,1243]]; //notably given in y,x (lat,lng) format, so top left then bottom right
   var bgMap = L.imageOverlay('Maps/Full_Map_L1.png',bounds, {
   attribution: '<a href="https://github.com/normal-platinum/MKW-Map">normal-platinum/MKW-Map</a>'}).addTo(map);
   var noRoadsMap = L.imageOverlay('Maps/World_Map_(NoIcons).png',bounds);
@@ -102,45 +106,66 @@
   }
   
   //layer controls
-  const baseLayers = {
-    "Road Map": bgMap,
-    "World Map": noRoadsMap,
+  const baseTree = {
+    label: "Base Layers",
+    children: [
+      {label: "Road Map", layer: bgMap},
+      {label: "World Map", layer: noRoadsMap},
+    ]
   }
-  const groupedOverlays = {
-    "Maps": {
-      "Traffic Map": trafficMap,
-    },
-    "Dash Food": {
-      "Yoshi's Drive-throughs": groupsList[0],
-      "Yoshi's Food Trucks": groupsList[1],
-      "Yoshi's Snack Bars": groupsList[2],
-      "Yoshi's Vending Machines": groupsList[3],
-      "Other Dash Food Stalls": groupsList[4],
-    },
-    "Collectibles": {
-      "? Panels": groupsList[5],
-      "P Switch Missions": groupsList[6],
-      "Peach Medallions": groupsList[7],
-    },
-    "Event Locations": {
-      "Nabbit Locations": groupsList[8],
-      "Chargin' Chuck Challenges": groupsList[9],
-      "Ride UFO Locations": groupsList[10],
-    },
-    "Objects": {
-      "Binoculars": groupsList[11],
-      "Giant Coin Piles": groupsList[12],
-    },
-    "Points of Interest": {
-      "Fast Travel Points": groupsList[13],
-      "Train Stations": groupsList[14],
-    },
-    "Other": {
-    //"Signal Bugs": groupsList[19],
-    "Miscellaneous": groupsList[20],
-    }
+  const overlayTree = {
+    label: "Overlays",
+    selectAllCheckbox: true,
+    children: [
+      {label: "Maps",
+      selectAllCheckbox: true,
+      children: [
+        {label: "Traffic Map", layer: trafficMap,},
+      ]},
+      {label: "Dash Food",
+      selectAllCheckbox: true,
+      children: [
+        {label: "Yoshi's Drive-throughs", layer: groupsList[0]},
+        {label: "Yoshi's Food Trucks", layer: groupsList[1]},
+        {label: "Yoshi's Snack Bars", layer: groupsList[2]},
+        {label: "Yoshi's Vending Machines", layer: groupsList[3]},
+        {label: "Other Dash Food Stalls", layer: groupsList[4]},
+      ]},
+      {label: "Collectibles",
+      selectAllCheckbox: true,
+      children: [
+        {label: "? Panels", layer: groupsList[5]},
+        {label: "P Switch Missions", layer: groupsList[6]},
+        {label: "Peach Medallions", layer: groupsList[7]},
+      ]},
+      {label: "Event Locations",
+      selectAllCheckbox: true,
+      children: [
+        {label: "Nabbit Locations", layer: groupsList[8]},
+        {label: "Chargin' Chuck Challenges", layer: groupsList[9]},
+        {label: "Ride UFO Locations", layer: groupsList[10]},
+      ]},
+      {label: "Objects",
+      selectAllCheckbox: true,
+      children: [
+        {label: "Binoculars", layer: groupsList[11]},
+        {label: "Giant Coin Piles", layer: groupsList[12]},
+      ]},
+      {label: "Points of Interest",
+      selectAllCheckbox: true,
+      children: [
+        {label: "Fast Travel Points", layer: groupsList[13]},
+        {label: "Train Stations", layer: groupsList[14]},
+      ]},
+      {label: "Other",
+      selectAllCheckbox: true,
+      children: [
+        //{label: "Signal Bugs", layer: groupsList[19]},
+        {label: "Miscellaneous", layer: groupsList[20]},
+      ]}
+    ]
   }
-  const layerControl = L.control.groupedLayers(baseLayers, groupedOverlays, /*{groupCheckboxes: true}*/).addTo(map);
+  const layerControl = L.control.layers.tree(baseTree, overlayTree, {selectorBack: true}).addTo(map);
   L.DomEvent.disableClickPropagation(layerControl.getContainer());
   L.DomEvent.disableScrollPropagation(layerControl.getContainer());
   
@@ -207,7 +232,7 @@
     const detectTouch = window.matchMedia('(pointer: coarse)').matches;
     let m = L.marker(j.loc)
       .setIcon(glossary[j.type].icon)
-      .bindPopup(myPopup(j.description,j.type,j.link),{maxWidth:500})
+      .bindPopup(myPopup(j.description,j.type,j.link),{maxWidth:2000,offset:[0,2],autoPan:false})
       .bindTooltip(myTooltip(j.description,j.type,j.link),{direction: detectTouch?"bottom":"auto"})
       .addTo(myGroup(j.link,j.type));
     if (j.type == "P Switch") {
@@ -222,7 +247,55 @@
     }
   }
 
-  function iconSize() {//resizes all icons in glossary when zoom > 2
+  function popupResize(s) {//resizes AND moves active popup
+    if (currentPopup && currentPopup.isOpen()) {
+      let content = currentPopup._content
+      let baseSize = window.innerWidth <= 550?21:30
+      content = content.replace(/width="[0-9]*"/, `width="${Math.ceil(baseSize*s*16)}"`)
+      content = content.replace(/height="[0-9]*"/, `height="${Math.ceil(baseSize*s*9)}"`)
+      let xOffset
+      let tooltip = currentPopup._source._tooltip._content.match(/(.*)<br>(.*)/)
+      if (tooltip != null && tooltip[2] == 'P Switch') {
+        let hMin, hMax, vMin, vMax
+        missions[tooltip[1]].eachLayer((m)=>{
+          if ([hMin, hMax, vMin, vMax].includes(undefined)) {hMin = m._latlng.lng; hMax = hMin; vMin = m._latlng.lat; vMax = vMin}
+          if (m._latlng.lng < hMin) {hMin = m._latlng.lng}
+          if (m._latlng.lng > hMax) {hMax = m._latlng.lng}
+          if (m._latlng.lat < vMin) {vMin = m._latlng.lat}
+          if (m._latlng.lat > vMax) {vMax = m._latlng.lat}
+        })
+        let groupBounds = L.latLngBounds([vMax,hMin],[vMin,hMax])
+        //separator for readability
+        let defaultAnchor = map.latLngToContainerPoint(currentPopup._source._latlng); defaultAnchor.y -= 26-s*24
+        let popupTopLeft = map.containerPointToLatLng([defaultAnchor.x - baseSize*s*8 - 24, defaultAnchor.y - baseSize*s*9 + 70])
+        let popupBottomRight = map.containerPointToLatLng([defaultAnchor.x + baseSize*s*8 + 24, defaultAnchor.y])
+        let popupBounds = L.latLngBounds(popupTopLeft,popupBottomRight)
+        if (groupBounds.intersects(popupBounds)) {
+          let shiftDirection = popupBounds.getCenter().lng < groupBounds.getCenter().lng //true = left, false = right
+          xOffset = shiftDirection?groupBounds.getSouthWest():groupBounds.getSouthEast();
+          xOffset = map.latLngToContainerPoint(xOffset);
+          xOffset.x = xOffset.x + (shiftDirection?-baseSize*s*8-24*s-24:baseSize*s*8+24*s+24);
+          xOffset = xOffset.x - map.latLngToContainerPoint(currentPopup._source._latlng).x
+        }
+      }
+      map._popup._content = content
+      if (xOffset == undefined) {xOffset = 0}
+      map._popup.options.offset = [xOffset,26-s*24]
+      map._popup.update()
+    }
+  }
+  
+  var currentPopup;
+  map.on('popupopen', (e)=>{
+    currentPopup = e.popup;
+    const zoom = map.getZoom();
+    const a = 7/6, b = 13/2, c = 37/3, d = 1/8;
+    let s = 1;
+    if (zoom > 2) {s = a*zoom**3-b*zoom**2+c*zoom; s *= d}
+    popupResize(s)
+  });
+
+  function zoomResize() {//resizes all icons in glossary when zoom > 2
     const zoom = map.getZoom();
     const a = 7/6, b = 13/2, c = 37/3, d = 1/8;
     let s = 1;
@@ -242,8 +315,9 @@
         m.setIcon(glossary[icon].icon)
         })
     })
+    popupResize(s)
   }
-  map.on('zoom', iconSize)
+  map.on('zoom', zoomResize)
   
   //async stuff
   loadDataJSON().then(result => {
